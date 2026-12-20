@@ -1,0 +1,661 @@
+[
+  {
+    "name": "rising-sbp",
+    "bundle": {
+      "resourceType": "Bundle",
+      "entry": [
+        {
+          "resource": {
+            "resourceType": "MedicationRequest",
+            "id": "m1",
+            "status": "active",
+            "medicationCodeableConcept": {
+              "text": "Lisinopril"
+            },
+            "dosageInstruction": [
+              {
+                "text": "10 mg daily"
+              }
+            ]
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "Observation",
+            "id": "o1",
+            "code": {
+              "coding": [
+                {
+                  "code": "8480-6",
+                  "display": "Systolic blood pressure"
+                }
+              ]
+            },
+            "valueQuantity": {
+              "value": 128,
+              "unit": "mmHg"
+            },
+            "effectiveDateTime": "2026-12-01T09:00:00Z"
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "Observation",
+            "id": "o2",
+            "code": {
+              "coding": [
+                {
+                  "code": "8480-6",
+                  "display": "Systolic blood pressure"
+                }
+              ]
+            },
+            "valueQuantity": {
+              "value": 142,
+              "unit": "mmHg"
+            },
+            "effectiveDateTime": "2026-12-08T09:00:00Z"
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "Observation",
+            "id": "o3",
+            "code": {
+              "coding": [
+                {
+                  "code": "8867-4",
+                  "display": "Heart rate"
+                }
+              ]
+            },
+            "valueQuantity": {
+              "value": 72,
+              "unit": "bpm"
+            },
+            "effectiveDateTime": "2026-12-01T09:00:00Z"
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "Observation",
+            "id": "o4",
+            "code": {
+              "coding": [
+                {
+                  "code": "8867-4",
+                  "display": "Heart rate"
+                }
+              ]
+            },
+            "valueQuantity": {
+              "value": 74,
+              "unit": "bpm"
+            },
+            "effectiveDateTime": "2026-12-08T09:00:00Z"
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "Appointment",
+            "id": "a1",
+            "status": "booked",
+            "description": "Cardiology follow-up",
+            "start": "2026-12-22T10:00:00Z"
+          }
+        }
+      ]
+    },
+    "expectedTrends": [
+      {
+        "code": "8480-6",
+        "direction": "rising"
+      },
+      {
+        "code": "8867-4",
+        "direction": "stable"
+      }
+    ],
+    "expectedEscalations": 0
+  },
+  {
+    "name": "falling-hr",
+    "bundle": {
+      "resourceType": "Bundle",
+      "entry": [
+        {
+          "resource": {
+            "resourceType": "Observation",
+            "id": "o1",
+            "code": {
+              "coding": [
+                {
+                  "code": "8867-4",
+                  "display": "Heart rate"
+                }
+              ]
+            },
+            "valueQuantity": {
+              "value": 96,
+              "unit": "bpm"
+            },
+            "effectiveDateTime": "2026-12-01T09:00:00Z"
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "Observation",
+            "id": "o2",
+            "code": {
+              "coding": [
+                {
+                  "code": "8867-4",
+                  "display": "Heart rate"
+                }
+              ]
+            },
+            "valueQuantity": {
+              "value": 78,
+              "unit": "bpm"
+            },
+            "effectiveDateTime": "2026-12-08T09:00:00Z"
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "Observation",
+            "id": "o3",
+            "code": {
+              "coding": [
+                {
+                  "code": "8480-6",
+                  "display": "Systolic blood pressure"
+                }
+              ]
+            },
+            "valueQuantity": {
+              "value": 130,
+              "unit": "mmHg"
+            },
+            "effectiveDateTime": "2026-12-01T09:00:00Z"
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "Observation",
+            "id": "o4",
+            "code": {
+              "coding": [
+                {
+                  "code": "8480-6",
+                  "display": "Systolic blood pressure"
+                }
+              ]
+            },
+            "valueQuantity": {
+              "value": 131,
+              "unit": "mmHg"
+            },
+            "effectiveDateTime": "2026-12-08T09:00:00Z"
+          }
+        }
+      ]
+    },
+    "expectedTrends": [
+      {
+        "code": "8867-4",
+        "direction": "falling"
+      },
+      {
+        "code": "8480-6",
+        "direction": "stable"
+      }
+    ],
+    "expectedEscalations": 0
+  },
+  {
+    "name": "hypertensive-escalation",
+    "bundle": {
+      "resourceType": "Bundle",
+      "entry": [
+        {
+          "resource": {
+            "resourceType": "Observation",
+            "id": "o1",
+            "code": {
+              "coding": [
+                {
+                  "code": "8480-6",
+                  "display": "Systolic blood pressure"
+                }
+              ]
+            },
+            "valueQuantity": {
+              "value": 150,
+              "unit": "mmHg"
+            },
+            "effectiveDateTime": "2026-12-01T09:00:00Z"
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "Observation",
+            "id": "o2",
+            "code": {
+              "coding": [
+                {
+                  "code": "8480-6",
+                  "display": "Systolic blood pressure"
+                }
+              ]
+            },
+            "valueQuantity": {
+              "value": 188,
+              "unit": "mmHg"
+            },
+            "effectiveDateTime": "2026-12-08T09:00:00Z"
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "Observation",
+            "id": "o3",
+            "code": {
+              "coding": [
+                {
+                  "code": "8462-4",
+                  "display": "Diastolic blood pressure"
+                }
+              ]
+            },
+            "valueQuantity": {
+              "value": 95,
+              "unit": "mmHg"
+            },
+            "effectiveDateTime": "2026-12-08T09:00:00Z"
+          }
+        }
+      ]
+    },
+    "expectedTrends": [
+      {
+        "code": "8480-6",
+        "direction": "rising"
+      }
+    ],
+    "expectedEscalations": 1
+  },
+  {
+    "name": "stable-weight",
+    "bundle": {
+      "resourceType": "Bundle",
+      "entry": [
+        {
+          "resource": {
+            "resourceType": "Observation",
+            "id": "o1",
+            "code": {
+              "coding": [
+                {
+                  "code": "29463-7",
+                  "display": "Body weight"
+                }
+              ]
+            },
+            "valueQuantity": {
+              "value": 82.0,
+              "unit": "kg"
+            },
+            "effectiveDateTime": "2026-12-01T09:00:00Z"
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "Observation",
+            "id": "o2",
+            "code": {
+              "coding": [
+                {
+                  "code": "29463-7",
+                  "display": "Body weight"
+                }
+              ]
+            },
+            "valueQuantity": {
+              "value": 82.2,
+              "unit": "kg"
+            },
+            "effectiveDateTime": "2026-12-08T09:00:00Z"
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "MedicationRequest",
+            "id": "m1",
+            "status": "active",
+            "medicationCodeableConcept": {
+              "text": "Metoprolol"
+            },
+            "dosageInstruction": [
+              {
+                "text": "50 mg twice daily"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "expectedTrends": [
+      {
+        "code": "29463-7",
+        "direction": "stable"
+      }
+    ],
+    "expectedEscalations": 0
+  },
+  {
+    "name": "low-spo2-escalation",
+    "bundle": {
+      "resourceType": "Bundle",
+      "entry": [
+        {
+          "resource": {
+            "resourceType": "Observation",
+            "id": "o1",
+            "code": {
+              "coding": [
+                {
+                  "code": "2708-6",
+                  "display": "Oxygen saturation"
+                }
+              ]
+            },
+            "valueQuantity": {
+              "value": 97,
+              "unit": "%"
+            },
+            "effectiveDateTime": "2026-12-01T09:00:00Z"
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "Observation",
+            "id": "o2",
+            "code": {
+              "coding": [
+                {
+                  "code": "2708-6",
+                  "display": "Oxygen saturation"
+                }
+              ]
+            },
+            "valueQuantity": {
+              "value": 88,
+              "unit": "%"
+            },
+            "effectiveDateTime": "2026-12-08T09:00:00Z"
+          }
+        }
+      ]
+    },
+    "expectedTrends": [
+      {
+        "code": "2708-6",
+        "direction": "falling"
+      }
+    ],
+    "expectedEscalations": 1
+  },
+  {
+    "name": "falling-sbp",
+    "bundle": {
+      "resourceType": "Bundle",
+      "entry": [
+        {
+          "resource": {
+            "resourceType": "Observation",
+            "id": "o1",
+            "code": {
+              "coding": [
+                {
+                  "code": "8480-6",
+                  "display": "Systolic blood pressure"
+                }
+              ]
+            },
+            "valueQuantity": {
+              "value": 146,
+              "unit": "mmHg"
+            },
+            "effectiveDateTime": "2026-12-01T09:00:00Z"
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "Observation",
+            "id": "o2",
+            "code": {
+              "coding": [
+                {
+                  "code": "8480-6",
+                  "display": "Systolic blood pressure"
+                }
+              ]
+            },
+            "valueQuantity": {
+              "value": 132,
+              "unit": "mmHg"
+            },
+            "effectiveDateTime": "2026-12-08T09:00:00Z"
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "Observation",
+            "id": "o3",
+            "code": {
+              "coding": [
+                {
+                  "code": "8462-4",
+                  "display": "Diastolic blood pressure"
+                }
+              ]
+            },
+            "valueQuantity": {
+              "value": 90,
+              "unit": "mmHg"
+            },
+            "effectiveDateTime": "2026-12-01T09:00:00Z"
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "Observation",
+            "id": "o4",
+            "code": {
+              "coding": [
+                {
+                  "code": "8462-4",
+                  "display": "Diastolic blood pressure"
+                }
+              ]
+            },
+            "valueQuantity": {
+              "value": 89,
+              "unit": "mmHg"
+            },
+            "effectiveDateTime": "2026-12-08T09:00:00Z"
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "Appointment",
+            "id": "a1",
+            "status": "booked",
+            "description": "Nurse check-in",
+            "start": "2026-12-20T11:00:00Z"
+          }
+        }
+      ]
+    },
+    "expectedTrends": [
+      {
+        "code": "8480-6",
+        "direction": "falling"
+      },
+      {
+        "code": "8462-4",
+        "direction": "stable"
+      }
+    ],
+    "expectedEscalations": 0
+  },
+  {
+    "name": "rising-weight",
+    "bundle": {
+      "resourceType": "Bundle",
+      "entry": [
+        {
+          "resource": {
+            "resourceType": "Observation",
+            "id": "o1",
+            "code": {
+              "coding": [
+                {
+                  "code": "29463-7",
+                  "display": "Body weight"
+                }
+              ]
+            },
+            "valueQuantity": {
+              "value": 80.0,
+              "unit": "kg"
+            },
+            "effectiveDateTime": "2026-12-01T09:00:00Z"
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "Observation",
+            "id": "o2",
+            "code": {
+              "coding": [
+                {
+                  "code": "29463-7",
+                  "display": "Body weight"
+                }
+              ]
+            },
+            "valueQuantity": {
+              "value": 82.5,
+              "unit": "kg"
+            },
+            "effectiveDateTime": "2026-12-08T09:00:00Z"
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "Observation",
+            "id": "o3",
+            "code": {
+              "coding": [
+                {
+                  "code": "8867-4",
+                  "display": "Heart rate"
+                }
+              ]
+            },
+            "valueQuantity": {
+              "value": 68,
+              "unit": "bpm"
+            },
+            "effectiveDateTime": "2026-12-01T09:00:00Z"
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "Observation",
+            "id": "o4",
+            "code": {
+              "coding": [
+                {
+                  "code": "8867-4",
+                  "display": "Heart rate"
+                }
+              ]
+            },
+            "valueQuantity": {
+              "value": 69,
+              "unit": "bpm"
+            },
+            "effectiveDateTime": "2026-12-08T09:00:00Z"
+          }
+        }
+      ]
+    },
+    "expectedTrends": [
+      {
+        "code": "29463-7",
+        "direction": "rising"
+      },
+      {
+        "code": "8867-4",
+        "direction": "stable"
+      }
+    ],
+    "expectedEscalations": 0
+  },
+  {
+    "name": "tachy-escalation",
+    "bundle": {
+      "resourceType": "Bundle",
+      "entry": [
+        {
+          "resource": {
+            "resourceType": "Observation",
+            "id": "o1",
+            "code": {
+              "coding": [
+                {
+                  "code": "8867-4",
+                  "display": "Heart rate"
+                }
+              ]
+            },
+            "valueQuantity": {
+              "value": 88,
+              "unit": "bpm"
+            },
+            "effectiveDateTime": "2026-12-01T09:00:00Z"
+          }
+        },
+        {
+          "resource": {
+            "resourceType": "Observation",
+            "id": "o2",
+            "code": {
+              "coding": [
+                {
+                  "code": "8867-4",
+                  "display": "Heart rate"
+                }
+              ]
+            },
+            "valueQuantity": {
+              "value": 142,
+              "unit": "bpm"
+            },
+            "effectiveDateTime": "2026-12-08T09:00:00Z"
+          }
+        }
+      ]
+    },
+    "expectedTrends": [
+      {
+        "code": "8867-4",
+        "direction": "rising"
+      }
+    ],
+    "expectedEscalations": 1
+  }
+]
